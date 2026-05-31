@@ -1,0 +1,206 @@
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Mail, Instagram, Briefcase, Phone, MessageCircle, Star, Users } from "lucide-react";
+import { motion } from "framer-motion";
+
+const container = {
+  hidden: { opacity: 0 },
+  show: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.15,
+    },
+  },
+};
+
+const item = {
+  hidden: { opacity: 0, y: 30 },
+  show: { opacity: 1, y: 0 },
+};
+
+const whatsappLink =
+  "https://wa.me/5511992577514?text=Quero%20um%20orçamento%20para%20meu%20projeto";
+
+export default function PortfolioSite() {
+  return (
+    <div className="min-h-screen bg-neutral-950 text-white scroll-smooth relative overflow-hidden">
+      {/* Background effects */}
+      <div className="absolute inset-0">
+        <div className="absolute top-[-200px] left-1/2 w-[500px] h-[500px] bg-purple-600/20 blur-3xl rounded-full" />
+        <div className="absolute bottom-[-200px] right-1/2 w-[500px] h-[500px] bg-blue-600/20 blur-3xl rounded-full" />
+      </div>
+
+      {/* Floating WhatsApp */}
+      <a
+        href={whatsappLink}
+        target="_blank"
+        rel="noreferrer"
+        className="fixed bottom-6 right-6 z-50"
+      >
+        <div className="bg-green-500 hover:bg-green-600 text-white p-4 rounded-full shadow-lg shadow-green-500/40 flex items-center justify-center">
+          <MessageCircle />
+        </div>
+      </a>
+
+      {/* Navbar */}
+      <header className="fixed top-0 w-full bg-neutral-950/60 backdrop-blur-xl border-b border-neutral-800 z-50">
+        <div className="max-w-6xl mx-auto flex justify-between items-center p-4">
+          <span className="font-bold tracking-wide">Pedro Rodrigues</span>
+          <nav className="flex gap-6 text-sm text-neutral-300">
+            <a href="#sobre">Sobre</a>
+            <a href="#servicos">Serviços</a>
+            <a href="#projetos">Projetos</a>
+            <a href="#contato">Contato</a>
+          </nav>
+        </div>
+      </header>
+
+      {/* Hero */}
+      <section className="relative flex flex-col items-center justify-center text-center p-10 min-h-screen pt-24">
+        <motion.div
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.8 }}
+        >
+          <motion.h1 className="text-5xl md:text-7xl font-bold">
+            Pedro Rodrigues
+          </motion.h1>
+
+          <motion.p className="text-neutral-300 mt-4 max-w-xl">
+            Designer freelancer especializado em identidade visual, social media e marketing digital. Crio marcas fortes e experiências visuais que ajudam negócios a se destacarem e venderem mais no digital.
+          </motion.p>
+
+          <div className="flex gap-4 mt-8 justify-center flex-wrap">
+            <a href="#servicos">
+              <Button>Ver Portfólio</Button>
+            </a>
+
+            <a href="#contato">
+              <Button variant="secondary">Contato</Button>
+            </a>
+
+            <a href={whatsappLink} target="_blank" rel="noreferrer">
+              <Button className="bg-green-500 hover:bg-green-600 text-white">
+                <MessageCircle className="mr-2" /> Quero um orçamento
+              </Button>
+            </a>
+          </div>
+        </motion.div>
+      </section>
+
+      {/* Stats */}
+      <motion.section
+        className="p-10 max-w-5xl mx-auto grid md:grid-cols-3 gap-6"
+        initial="hidden"
+        whileInView="show"
+        viewport={{ once: true }}
+        variants={container}
+      >
+        {[
+          { icon: Users, label: "Clientes atendidos", value: "+20" },
+          { icon: Briefcase, label: "Projetos entregues", value: "+50" },
+          { icon: Star, label: "Avaliação média", value: "5.0" },
+        ].map((stat, i) => (
+          <motion.div key={i} variants={item}>
+            <Card className="bg-neutral-900/60 border-neutral-800 text-center">
+              <CardContent className="p-6">
+                <stat.icon className="mx-auto mb-2 text-purple-400" />
+                <p className="text-2xl font-bold">{stat.value}</p>
+                <p className="text-sm text-neutral-400">{stat.label}</p>
+              </CardContent>
+            </Card>
+          </motion.div>
+        ))}
+      </motion.section>
+
+      {/* Sobre */}
+      <motion.section id="sobre" className="p-10 max-w-5xl mx-auto">
+        <motion.h2 className="text-3xl font-semibold mb-4">Sobre mim</motion.h2>
+        <motion.p className="text-neutral-300">
+          Ajudo pequenas empresas, barbearias e marcas pessoais a construírem uma presença visual profissional no digital, com foco em identidade, estratégia e crescimento.
+        </motion.p>
+      </motion.section>
+
+      {/* Serviços */}
+      <motion.section
+        id="servicos"
+        className="p-10 max-w-5xl mx-auto grid md:grid-cols-3 gap-6"
+      >
+        {[
+          { title: "Identidade Visual", desc: "Criação de logos e branding completo." },
+          { title: "Social Media", desc: "Posts e gestão visual para redes sociais." },
+          { title: "Marketing Digital", desc: "Estratégias para atrair clientes online." },
+        ].map((itemData, i) => (
+          <Card key={i} className="bg-neutral-900/60 border-neutral-800">
+            <CardContent className="p-6">
+              <Briefcase className="mb-2 text-purple-400" />
+              <h3 className="font-bold">{itemData.title}</h3>
+              <p className="text-sm text-neutral-400">{itemData.desc}</p>
+            </CardContent>
+          </Card>
+        ))}
+      </motion.section>
+
+      {/* Projetos */}
+      <motion.section id="projetos" className="p-10 max-w-5xl mx-auto">
+        <h2 className="text-3xl font-semibold mb-6">Projetos</h2>
+
+        <div className="grid md:grid-cols-3 gap-6">
+          {[
+            "Logo Barbearia Elite",
+            "Identidade Studio Criativo",
+            "Marca Social Media Pro",
+          ].map((proj, i) => (
+            <Card key={i} className="bg-neutral-900/60 border-neutral-800">
+              <CardContent className="p-4">
+                <div className="h-32 bg-gradient-to-br from-purple-600/30 to-blue-600/30 flex items-center justify-center">
+                  Logo
+                </div>
+                <p className="mt-2 text-sm">{proj}</p>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      </motion.section>
+
+      {/* Depoimentos */}
+      <motion.section className="p-10 max-w-5xl mx-auto">
+        <h2 className="text-3xl font-semibold mb-6">Depoimentos</h2>
+
+        <div className="grid md:grid-cols-2 gap-6">
+          {[
+            "Excelente trabalho, entregou muito acima do esperado!",
+            "Meu negócio ficou muito mais profissional depois da identidade visual.",
+          ].map((t, i) => (
+            <Card key={i} className="bg-neutral-900/60 border-neutral-800">
+              <CardContent className="p-6">
+                <p className="text-neutral-300">"{t}"</p>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      </motion.section>
+
+      {/* Contato */}
+      <motion.section id="contato" className="p-10 text-center">
+        <h2 className="text-3xl font-semibold mb-4">Contato</h2>
+
+        <p className="text-neutral-400">Email: pedro.hsrodrigues10@gmail.com</p>
+        <p className="text-neutral-400 mb-6">Telefone: +55 11 99257-7514</p>
+
+        <div className="flex justify-center gap-4 flex-wrap">
+          <a href={whatsappLink} target="_blank" rel="noreferrer">
+            <Button className="bg-green-500 hover:bg-green-600">
+              <MessageCircle className="mr-2" /> Quero um orçamento
+            </Button>
+          </a>
+        </div>
+      </motion.section>
+
+      {/* Footer */}
+      <footer className="text-center p-6 text-neutral-500 text-sm">
+        © {new Date().getFullYear()} Pedro Rodrigues. Todos os direitos reservados.
+      </footer>
+    </div>
+  );
+}
